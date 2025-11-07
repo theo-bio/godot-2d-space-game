@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3 uid="uid://bvqp8r7nh5k2m"]
+
+[ext_resource type="PackedScene" uid="uid://c8x9qh2m3w4n5" path="res://runner/PlayerShip.tscn" id="1"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(2000, 100)
+
+[node name="RunnerTestScene" type="Node2D"]
+
+[node name="PlayerShip" parent="." instance=ExtResource("1")]
+position = Vector2(200, 300)
+
+[node name="Camera2D" type="Camera2D" parent="PlayerShip"]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(0, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("1")
+
+[node name="ColorRect" type="ColorRect" parent="Floor"]
+offset_left = -1000.0
+offset_top = -50.0
+offset_right = 1000.0
+offset_bottom = 50.0
+color = Color(0.4, 0.4, 0.4, 1)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 500.0
+offset_bottom = 120.0
+text = "Runner Test Scene
+Controls:
+- Space/W/Up Arrow: Jump (hold for higher jump)
+- S/Down Arrow: Duck (on ground) or Fast-fall (in air)"
