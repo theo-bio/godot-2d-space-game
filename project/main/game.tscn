@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b07d5oc6kv45w" path="res://ships/player/player_ship.tscn" id="5"]
 [ext_resource type="PackedScene" uid="uid://b0lepns1qetft" path="res://ui/minimap/map_view.tscn" id="6"]
 [ext_resource type="Script" path="res://world/game_initializer.gd" id="7"]
-[ext_resource type="PackedScene" uid="uid://do18uq3pp0ix7" path="res://vfx/background_stars.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://c8h3xq7yyqr5x" path="res://vfx/background_parallax.tscn" id="8"]
 [ext_resource type="Texture2D" uid="uid://bxv8xsooyour0" path="res://main/white.png" id="11"]
 [ext_resource type="PackedScene" uid="uid://bmrr8sydhyk0t" path="res://world/shaking_camera.tscn" id="12"]
 [ext_resource type="Shader" path="res://vfx/shaders/distorted_view.gdshader" id="13"]
@@ -139,7 +139,7 @@ radius = 3000.0
 iron_amount_balance_level = 750.0
 refresh_threshold_range = 350.0
 
-[node name="BackgroundStars" parent="GameWorld" instance=ExtResource("8")]
+[node name="BackgroundParallax" parent="GameWorld" instance=ExtResource("8")]
 
 [node name="Camera" parent="GameWorld" instance=ExtResource("12")]
 enabled = true

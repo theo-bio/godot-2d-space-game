@@ -35,6 +35,9 @@ signal mine_finished
 
 signal explosion_occurred
 
+signal score_updated(new_score)
+signal palette_cycle_triggered(is_day_palette)
+
 enum UpgradeChoices { HEALTH, SPEED, CARGO, MINING, WEAPON }
 
 enum UITypes { UPGRADE, QUIT }
