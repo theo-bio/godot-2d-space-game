@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddl5d9f0tweu1"]
+
+[ext_resource type="Script" path="res://runner/ui_hud.gd" id="1"]
+
+[node name="UI_HUD" type="CanvasLayer"]
+script = ExtResource("1")
