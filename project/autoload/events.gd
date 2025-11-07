@@ -35,6 +35,12 @@ signal mine_finished
 
 signal explosion_occurred
 
+# Runner game mode signals
+signal score_updated(current_score: int)
+signal high_score_updated(high_score: int)
+signal game_started
+signal game_over
+
 enum UpgradeChoices { HEALTH, SPEED, CARGO, MINING, WEAPON }
 
 enum UITypes { UPGRADE, QUIT }
