@@ -35,6 +35,10 @@ signal mine_finished
 
 signal explosion_occurred
 
+signal run_started(seed)
+signal score_changed(new_score)
+signal obstacle_passed(obstacle_type)
+
 enum UpgradeChoices { HEALTH, SPEED, CARGO, MINING, WEAPON }
 
 enum UITypes { UPGRADE, QUIT }

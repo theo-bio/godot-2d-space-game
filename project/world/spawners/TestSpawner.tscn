@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://test_spawner_scene"]
+
+[ext_resource type="PackedScene" uid="uid://obstacle_spawner_001" path="res://world/spawners/ObstacleSpawner.tscn" id="1_spawner"]
+[ext_resource type="Script" path="res://world/spawners/test_spawner.gd" id="2_test"]
+[ext_resource type="PackedScene" uid="uid://debug_ui_spawner" path="res://world/spawners/DebugUI.tscn" id="3_debug_ui"]
+
+[node name="TestSpawner" type="Node2D"]
+script = ExtResource("2_test")
+
+[node name="ObstacleSpawner" parent="." instance=ExtResource("1_spawner")]
+
+[node name="DebugUI" parent="." instance=ExtResource("3_debug_ui")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="Instructions" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 200.0
+offset_right = 400.0
+offset_bottom = 350.0
+text = "Obstacle Spawner Test Scene
+
+F1 - Toggle Debug Mode
+F2 - Restart with New Seed
+F3 - Add 100 Score
+F4 - Add 500 Score
+F5 - Reset Score
+
+Obstacles spawn at x=1400
+and move left at current speed."

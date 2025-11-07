@@ -1,0 +1,38 @@
+[gd_scene load_steps=2 format=3 uid="uid://debug_ui_spawner"]
+
+[ext_resource type="Script" path="res://world/spawners/debug_ui.gd" id="1_debug"]
+
+[node name="DebugUI" type="CanvasLayer"]
+script = ExtResource("1_debug")
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 310.0
+offset_bottom = 180.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 290.0
+offset_bottom = 160.0
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer"]
+text = "=== Obstacle Spawner Debug ==="
+horizontal_alignment = 1
+
+[node name="SeedLabel" type="Label" parent="Panel/VBoxContainer"]
+text = "Seed: 0"
+
+[node name="ScoreLabel" type="Label" parent="Panel/VBoxContainer"]
+text = "Score: 0"
+
+[node name="SpeedLabel" type="Label" parent="Panel/VBoxContainer"]
+text = "Speed: 200.0 (x1.00)"
+
+[node name="ActiveLabel" type="Label" parent="Panel/VBoxContainer"]
+text = "Active Obstacles: 0"
+
+[node name="InfoLabel" type="Label" parent="Panel/VBoxContainer"]
+text = "Last Type: SINGLE_SMALL_ASTEROID
+Next in: 0.00s"

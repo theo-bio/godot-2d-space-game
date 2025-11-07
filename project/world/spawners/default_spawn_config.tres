@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SpawnConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/spawners/spawn_config.gd" id="1_spawn_config"]
+
+[resource]
+script = ExtResource("1_spawn_config")
+initial_min_gap = 260.0
+initial_max_gap = 340.0
+min_gap_at_max_speed = 180.0
+drone_unlock_score = 250
+weights_score_0_250 = [40.0, 30.0, 30.0, 0.0, 0.0, 0.0, 0.0]
+weights_score_250_500 = [35.0, 25.0, 15.0, 10.0, 10.0, 5.0, 0.0]
+weights_score_500_1000 = [25.0, 20.0, 15.0, 10.0, 15.0, 5.0, 10.0]
+weights_score_1000_plus = [20.0, 15.0, 15.0, 15.0, 15.0, 10.0, 10.0]
+high_speed_simple_bias = 1.5
