@@ -8,6 +8,9 @@ extends Node
 signal player_died
 signal quit_requested
 
+signal game_started
+signal game_over
+
 signal node_spawned(node)
 signal station_spawned(station, player)
 signal pirate_spawned(pirate)

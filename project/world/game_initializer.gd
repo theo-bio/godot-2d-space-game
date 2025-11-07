@@ -42,6 +42,9 @@ func _on_Spawner_station_spawned(station: DockingPoint, player: PlayerShip) -> v
 	Events.node_spawned.emit(station)
 	Events.node_spawned.emit(player)
 
+	# Signal that the game has started (GameManager will handle the rest)
+	Events.game_started.emit()
+
 
 func _on_Spawner_asteroid_spawned(asteroid: DockingPoint) -> void:
 	_world_objects.append(weakref(asteroid))
