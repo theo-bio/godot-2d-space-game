@@ -1,0 +1,59 @@
+[gd_scene load_steps=11 format=3 uid="uid://c8x9qh2m3w4n5"]
+
+[ext_resource type="Texture2D" uid="uid://dnglxou5iix8d" path="res://ships/player/topdown-player.svg" id="1"]
+[ext_resource type="Script" path="res://runner/runner_player_ship.gd" id="2"]
+[ext_resource type="Script" path="res://libraries/state_machine/state_machine.gd" id="3"]
+[ext_resource type="Script" path="res://runner/states/running.gd" id="4"]
+[ext_resource type="Script" path="res://runner/states/jumping.gd" id="5"]
+[ext_resource type="Script" path="res://runner/states/ducking.gd" id="6"]
+[ext_resource type="Script" path="res://runner/states/fast_falling.gd" id="7"]
+[ext_resource type="PackedScene" uid="uid://deuvir5eklb28" path="res://vfx/move_trail.tscn" id="8"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(40, 70)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(40, 42)
+
+[node name="PlayerShip" type="CharacterBody2D"]
+script = ExtResource("2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5708
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
+[node name="DuckCollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, 14)
+shape = SubResource("2")
+disabled = true
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("3")
+initial_state = NodePath("Running")
+
+[node name="Running" type="Node" parent="StateMachine"]
+script = ExtResource("4")
+
+[node name="Jumping" type="Node" parent="StateMachine"]
+script = ExtResource("5")
+
+[node name="Ducking" type="Node" parent="StateMachine"]
+script = ExtResource("6")
+
+[node name="FastFalling" type="Node" parent="StateMachine"]
+script = ExtResource("7")
+
+[node name="VFX" type="Node2D" parent="."]
+
+[node name="ThrusterTrail" parent="VFX" instance=ExtResource("8")]
+position = Vector2(0, 35)
+rotation = 1.5708
+emitting = false
+lifetime = 0.15
+scale_amount_min = 0.4
+scale_amount_max = 0.4
