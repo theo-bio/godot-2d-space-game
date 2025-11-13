@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://dk4d8x2yl0qhm"]
+
+[ext_resource type="PackedScene" uid="uid://c8h3xq7yyqr5x" path="res://vfx/background_parallax.tscn" id="1"]
+[ext_resource type="Script" path="res://vfx/test_background_parallax.gd" id="2"]
+
+[node name="BackgroundParallaxDemo" type="Node"]
+script = ExtResource("2")
+score_increment = 50
+update_interval = 0.5
+
+[node name="BackgroundParallax" parent="." instance=ExtResource("1")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Instructions" type="Label" parent="UI"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 656.0
+offset_bottom = 120.0
+text = "Parallax Background Demo
+Score increments automatically every 0.5 seconds.
+Palette cycles trigger at randomized 700-900 point intervals.
+Watch the background transition between day (cool nebula) and night (deep space) themes."
