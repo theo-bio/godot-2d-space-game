@@ -32,6 +32,9 @@ func _ready() -> void:
 	gun.collision_mask = projectile_mask
 	laser_gun.collision_mask = projectile_mask
 
+	# Connect collision detection for obstacles (runner mode)
+	body_entered.connect(_on_body_entered)
+
 
 func _toggle_map(map_up: bool, tween_time: float) -> void:
 	if not map_up:
@@ -79,3 +82,9 @@ func _on_upgrade_chosen(choice: int) -> void:
 			# don't have limits
 			if gun.stats.get_stat("cooldown") > 0.2:
 				gun.stats.add_modifier("cooldown", -0.05)
+
+
+func _on_body_entered(body: Node) -> void:
+	# Check if the colliding body is on the obstacles layer (layer 6 = bit 5 in mask = 32)
+	if body.collision_layer & 32:  # 2^5 = 32 for layer 6
+		die()
