@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://bxbumyjerxld6"]
+[gd_scene load_steps=32 format=3 uid="uid://bxbumyjerxld6"]
 
 [ext_resource type="Script" path="res://world/spawners/asteroid_spawner.gd" id="1"]
 [ext_resource type="Script" path="res://world/spawners/station_spawner.gd" id="2"]
@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://53pcfgby5by6" path="res://vfx/distort_mask_view.tscn" id="20"]
 [ext_resource type="PackedScene" uid="uid://dn2lyjt0cp57p" path="res://ui/hud/hud.tscn" id="22"]
 [ext_resource type="Script" path="res://vfx/post_process_game_view.gd" id="22_apqpn"]
+[ext_resource type="PackedScene" uid="uid://cmf8j2k5vwb4k" path="res://common/sfx_manager.tscn" id="23"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_drsak"]
 viewport_path = NodePath("MapView")
@@ -225,6 +226,8 @@ script = ExtResource("22_apqpn")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("4")
+
+[node name="SFXManager" parent="." instance=ExtResource("23")]
 
 [editable path="map_view"]
 [editable path="distort_mask_view"]

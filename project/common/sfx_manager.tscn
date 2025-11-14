@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://cmf8j2k5vwb4k"]
+
+[ext_resource type="Script" path="res://common/sfx_manager.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://drsff7hrhomk1" path="res://ui/menus/sounds/ui_select.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://y7dqkxfrvsod" path="res://ships/player/thrust_end.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://bu44e7r2pc5ev" path="res://vfx/explosion/explosion_01.wav" id="4"]
+
+[node name="SFXManager" type="Node"]
+script = ExtResource("1")
+
+[node name="JumpPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2")
+volume_db = -5.0
+bus = &"sfx"
+
+[node name="DuckPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3")
+volume_db = -5.0
+bus = &"sfx"
+
+[node name="DeathPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4")
+volume_db = -2.0
+bus = &"sfx"

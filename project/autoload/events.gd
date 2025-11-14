@@ -6,6 +6,8 @@
 extends Node
 
 signal player_died
+signal player_jumped
+signal player_ducked
 signal quit_requested
 
 signal node_spawned(node)

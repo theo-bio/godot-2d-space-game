@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bk7j2x5vwb4k"]
+
+[ext_resource type="PackedScene" uid="uid://cmf8j2k5vwb4k" path="res://common/sfx_manager.tscn" id="1"]
+
+[node name="RunnerMain" type="Node"]
+
+[node name="SFXManager" parent="." instance=ExtResource("1")]
