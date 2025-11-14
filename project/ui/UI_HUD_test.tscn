@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://bkc4x7vn8j2pw"]
+
+[ext_resource type="PackedScene" uid="uid://ckp5h8mfj6xy4" path="res://ui/UI_HUD.tscn" id="1"]
+[ext_resource type="Script" path="res://ui/UI_HUD_test.gd" id="2"]
+
+[node name="TestScene" type="Node"]
+
+[node name="UI_HUD" parent="." instance=ExtResource("1")]
+
+[node name="TestController" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Instructions" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 80.0
+offset_right = 424.0
+offset_bottom = 180.0
+text = "UI_HUD Test Scene
+Press SPACE to start/retry
+Press UP to increment score
+Press DOWN for game over
+Press R to reset"
