@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://c8j5m3p9x2wvh"]
+
+[ext_resource type="Texture2D" uid="uid://c4na7gwglmb05" path="res://ships/enemies/topdown-enemy.svg" id="1"]
+[ext_resource type="Script" path="res://obstacles/obstacle_drone.gd" id="2"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(50, 50)
+
+[node name="ObstacleDrone" type="Area2D"]
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
