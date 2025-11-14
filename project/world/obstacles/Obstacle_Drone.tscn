@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://obstacle_drone_001"]
+
+[ext_resource type="Script" path="res://world/obstacles/obstacle_drone.gd" id="1_drone"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_drone"]
+radius = 25.0
+
+[node name="ObstacleDrone" type="Area2D"]
+script = ExtResource("1_drone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_drone")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.8, 0.2, 0.2, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Sprite2D"]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+color = Color(0.8, 0.2, 0.2, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Sprite2D"]
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+color = Color(1, 0.8, 0.2, 1)
